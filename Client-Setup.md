@@ -2,7 +2,7 @@
 This is a forge mod distributed through CurseForge (you can install it [here](https://www.curseforge.com/minecraft/mc-mods/censorcraft)). Although the launcher should bundle dependencies for you, you need to have [simple voice chat](https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat) running with the mod as well (you'll get an error message if it's not found / mismatching version).
 
 # Getting the best results
-CensorCraft only transcribes when it detects speech using Voice Activity Detection (VAD). Make sure simple voice chat only activates when you're speaking by keeping the microphone away from any white noise. This way, you can minimize "hallucinations" when transcription results come back with random words from blank audio. Also, the latency is set to a fairly generous 1000ms, but change it to best match your computer's speed (see [latency](#latency) below).
+Make sure simple voice chat only activates when you're speaking by keeping the microphone away from any white noise. This way, you can minimize "hallucinations" when transcription results come back with random words from blank audio. Also, the latency is set to a fairly generous 1000ms, but change it to best match your computer's speed (see [latency](#latency) below).
 
 # Configuration
 > [!WARNING]
