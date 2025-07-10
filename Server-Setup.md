@@ -11,7 +11,10 @@ Words (or phrases) that cause [punishments](#punishments) are called **taboos**.
 global_taboos=["boom", "chicken jockey", "another forbidden phrase"]
 ```
 
-**NOTE**: capitalizations don't matter.
+Note that capitalizations don't matter.
+
+### Tips for picking taboos
+When you have a taboo in mind that you want to add, you should find out what the model gives you when you try to say the word in-game (especially if it's niche). You can do this by enabling **Show transcriptions** in the mod config menu on the client side. This is to compensate for transcription inaccuracies and taboos that are/have homophones.
 
 ## `preferred_model`
 Besides `global_taboos`, this is the other most important setting. *Models* are what CensorCraft uses under the hood to transcribe speech-to-text. When players join your world, they'll be asked to download the model to their local machine. By default, its set to `base.en`, which is an English-only transcription model (indicated by the `.en` suffix) that offers decent results. You should only change this setting if you want to support different languages or tinker with the quality of transcriptions for players – but the entry **MUST** be set to one of the models defined [here](https://www.github.com/ggml-org/whisper.cpp/blob/master/models/README.md#available-models), otherwise players won't be able to join your world.
