@@ -42,6 +42,7 @@ Must be set to true for the punishment to be active.
 
 ### `taboo`
 > Wait... *another* taboo array?
+
 Yes! This is where you can define **punishment-specific** taboos.
 
 ### `ignore_global_taboos`
