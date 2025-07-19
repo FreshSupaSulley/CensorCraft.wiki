@@ -1,8 +1,11 @@
 # Prerequisites
 This is a forge mod distributed through CurseForge. Make sure you have it installed!
 
+> [!INFO]
+> This mod should run on most operating systems and architectures. In case it doesn't work for you, please open an issue.
+
 # Installation
-Install CensorCraft [here](https://www.curseforge.com/minecraft/mc-mods/censorcraft). Although the launcher should bundle dependencies for you, you additionally need to have [simple voice chat](https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat). You'll get an error message if it's not found or if there's a mismatching version issue.
+Install CensorCraft [here](https://www.curseforge.com/minecraft/mc-mods/censorcraft). Upon adding CensorCraft, CurseForge should automatically install [simple voice chat](https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat) as well. You'll get an error message if simple voice chat wasn't found or if there's a mismatching version issue.
 
 # Getting the best results
 Make sure simple voice chat only activates when you're speaking by keeping the microphone away from any white noise. This way, you can minimize "hallucinations" when transcription results come back with random words from blank audio. Also, the latency is set to a fairly generous 1000ms, but change it to best match your computer's speed (see [latency](#latency) below).
