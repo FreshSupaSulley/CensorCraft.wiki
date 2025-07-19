@@ -1,7 +1,7 @@
 # Prerequisites
 This is a forge mod distributed through CurseForge. Make sure you have it installed!
 
-> [!INFO]
+> [!NOTE]
 > This mod should run on most operating systems and architectures. In case it doesn't work for you, please open an issue.
 
 # Installation
