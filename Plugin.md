@@ -4,6 +4,24 @@ You need to have JDK 21 installed and be able to create Minecraft Forge mods. I 
 # What can a plugin do?
 CensorCraft allows you to add custom punishments! You'll be able to hook into a configuration event to register your punishments, and they'll appear in the server config file (just like the built-in punishments), allowing server admins to configure it to their liking with parameters you define.
 
+The plugin template defines an example punishment that depletes your hunger bar, which ends up looking like this in the server config file:
+
+```toml
+[[hunger]]
+	enable = true
+	# List of punishment-specific forbidden words and phrases (case-insensitive)
+	taboo = [""]
+	# Global taboos don't trigger this punishment
+	ignore_global_taboos = false
+	# The amount of food exhaustion to inflict onto the player
+	exhaustion = 500
+```
+
+Notice that the `exhaustion` parameter is unique to this punishment. When your custom punishment is called, you'll be able to retrieve these values set by the server admin as inputs for any calculations or Minecraft functions you need.
+
+## Client-side punishments
+If your punishment requires you to run code on the client instead of the server, I recommend hooking into the `ClientAcknowledgePunish` event, which will fire when the client receives the list of punishments that they caused.
+
 # Getting started
 CensorCraft plugins work *very* similarly to simple voice chat plugins. You'll need to create a class that implements `CensorCraftPlugin` with `@ForgeCensorCraftPlugin` a **default no-arg constructor**:
 
@@ -31,7 +49,7 @@ Here's the list of events you can hook into. Note that some (but not all) events
 | Event | Side | Description |
 | --- | --- | --- |
 | ServerConfigEvent | Server | Use this to register your own punishments. |
-| PunishEvent | Server | The server is about to punish a player. |
+| PunishEvent | Server | The server is about to punish a player. Cancellable! |
 | ClientAcknowledgePunish | Client | The client received a packet containing the punishments they triggered. |
 
 # Testing
