@@ -53,4 +53,4 @@ Here's the list of events you can hook into. Note that some (but not all) events
 | ClientAcknowledgePunish | Client | The client received a packet containing the punishments they triggered. |
 
 # Testing
-On macOS, you may have trouble testing this mod in the IDE (shoutout to my Eclipse users) with a gradle task like `runClient` due to permission issues, where simple voice chat is unable to pick up your microphone input. If that's the case, a good alternative approach would be to build the jar file for your mod and test it in CurseForge.
+On macOS, you may have trouble testing this mod in the IDE (shoutout to my Eclipse users) with a gradle task like `runClient` due to permission issues, where simple voice chat is unable to pick up your microphone input. If that's the case, a good alternative approach would be to build the jar file for your mod and test it in CurseForge. When your mod compiles and works, you're ready to publish!
