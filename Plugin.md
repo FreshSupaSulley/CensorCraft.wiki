@@ -1,5 +1,5 @@
 # Prerequisites
-You need to have JDK 21 installed and be able to create Minecraft Forge mods. I recommend cloning the [API template](https://github.com/FreshSupaSulley/CensorCraft-API-Template) or referring to it as a resource. You'll need to add CensorCraft API as a dependency along with simple voice chat and CensorCraft as runtime dependencies (refer to the template `build.gradle` file).
+You need to have JDK 21 installed and be able to create Minecraft Forge mods. I recommend cloning the [API template](https://github.com/FreshSupaSulley/CensorCraft-API-Template) or referring to it as a resource. You'll need to add the **CensorCraft API** library, along with the simple voice chat and CensorCraft mods as runtime dependencies (refer to the template `build.gradle` file).
 
 # What can a plugin do?
 CensorCraft allows you to add custom punishments! You'll be able to hook into a configuration event to register your punishments, and they'll appear in the server config file (just like the built-in punishments), allowing server admins to configure it to their liking with parameters you define.
@@ -20,10 +20,10 @@ The plugin template defines an example punishment that depletes your hunger bar,
 Notice that the `exhaustion` parameter is unique to this punishment. When your custom punishment is called, you'll be able to retrieve these values set by the server admin as inputs for any calculations or Minecraft functions you need.
 
 ## Client-side punishments
-Usually, you just need the `ServerLevel` Minecraft object for everything punishment-related. However, if your punishment requires you to run code on the client instead of the server, I recommend hooking into the `ClientAcknowledgePunish` event. This fires when the client receives the list of punishments that they caused and will allow you to check if your punishment was called and do something on the client accordingly (this is how the **Crash** punishment operates).
+Usually, you just need the `ServerLevel` Minecraft object for everything punishment-related. However, if your punishment requires you to run code on the client instead of the server, I recommend hooking into the `ClientAcknowledgePunish` event. This fires when the client receives the list of punishments that they caused and will allow you to check if your punishment was called and do something on the client accordingly (this is how the **Crash** punishment works).
 
 # Getting started
-CensorCraft plugins work *very* similarly to simple voice chat plugins. You'll need to create a class that implements `CensorCraftPlugin` with `@ForgeCensorCraftPlugin` a **default no-arg constructor**:
+CensorCraft plugins work *very* similarly to [simple voice chat plugins](https://modrepo.de/minecraft/voicechat/api/overview). You'll need to create a class that implements `CensorCraftPlugin` with an `@ForgeCensorCraftPlugin` annotation, and a **default no-arg constructor**:
 
 ```java
 @ForgeCensorCraftPlugin
@@ -34,14 +34,43 @@ public class MyCCPlugin implements CensorCraftPlugin {
 	{
 	}
 	
+	// magic method to hook into CensorCraft events
 	@Override
 	public void registerEvents(EventRegistration registration)
 	{
 		registration.registerEvent(ServerConfigEvent.class, this::onServerConfig);
 	}
+	
+	public void onServerConfig(ServerConfigEvent event)
+	{
+		event.registerPunishment(HungerPunishment.class);
+	}
 ```
 
-You'll use `registerEvents` to hook into the mod.
+`HungerPunishment.class`:
+
+```java
+public class HungerPunishment extends Punishment {
+	
+	@Override
+	public String getName()
+	{
+		return "hunger";
+	}
+	
+	@Override
+	protected void buildConfig()
+	{
+		define("exhaustion", 500, "The amount of food exhaustion to inflict onto the player");
+	}
+	
+	@Override
+	public void punish(Object serverPlayer)
+	{
+		((ServerPlayer) serverPlayer).causeFoodExhaustion(((Number) config.get("exhaustion")).floatValue());
+	}
+}
+```
 
 ## Events
 Here's the list of events you can hook into. Note that some (but not all) events are cancellable. The javadoc for each event has more in-depth descriptions.
