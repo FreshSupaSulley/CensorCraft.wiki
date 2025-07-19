@@ -20,7 +20,7 @@ The plugin template defines an example punishment that depletes your hunger bar,
 Notice that the `exhaustion` parameter is unique to this punishment. When your custom punishment is called, you'll be able to retrieve these values set by the server admin as inputs for any calculations or Minecraft functions you need.
 
 ## Client-side punishments
-If your punishment requires you to run code on the client instead of the server, I recommend hooking into the `ClientAcknowledgePunish` event, which will fire when the client receives the list of punishments that they caused.
+Usually, you just need the `ServerLevel` Minecraft object for everything punishment-related. However, if your punishment requires you to run code on the client instead of the server, I recommend hooking into the `ClientAcknowledgePunish` event. This fires when the client receives the list of punishments that they caused and will allow you to check if your punishment was called and do something on the client accordingly (this is how the **Crash** punishment operates).
 
 # Getting started
 CensorCraft plugins work *very* similarly to simple voice chat plugins. You'll need to create a class that implements `CensorCraftPlugin` with `@ForgeCensorCraftPlugin` a **default no-arg constructor**:
