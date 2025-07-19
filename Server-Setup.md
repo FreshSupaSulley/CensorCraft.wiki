@@ -2,7 +2,7 @@
 You need to setup simple voice chat first! There are *plenty* of tutorials out there for this very popular mod. See the [official guide](https://modrepo.de/minecraft/voicechat/wiki/server_setup) for help.
 
 # censorcraft-server.toml
-Similar to other mods, CensorCraft uses a server config file located at `your_world/serverconfig/censorcraft-server.toml`. Don't worry if you've never used config files before, as the format is very intuitive. Most settings have explanatory comments above them (marked with `#`), but here are the most important ones:
+Similar to other mods, CensorCraft uses a server config file located at `your_world/serverconfig/censorcraft-server.toml`. Don't worry if you've never used config files before, as the format is very intuitive. Most settings have explanatory comments above them (marked with `#`), but the most important ones are listed below.
 
 ## `global_taboos`
 Words (or phrases) that cause [punishments](#punishments) are called **taboos**. `global_taboos` represents the list of taboos that will cause any enabled punishment to be triggered. To add items to this list, simply add entries to the array surrounded by double quotes, like this:
