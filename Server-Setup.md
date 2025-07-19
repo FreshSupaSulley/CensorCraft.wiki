@@ -8,7 +8,7 @@ Similar to other mods, CensorCraft uses a server config file located at `your_wo
 Words (or phrases) that trigger [punishments](#punishments) are called **taboos**. `global_taboos` represents the list of taboos that will cause any enabled punishment to be triggered. To add items to this list, simply add entries to the array surrounded by double quotes like this:
 
 ```toml
-global_taboos=["boom", "chicken jockey", "another forbidden phrase"]
+global_taboos=["boom", "CHICKEN JOCKEY", "another forbidden phrase"]
 ```
 
 Note that capitalizations don't matter.
