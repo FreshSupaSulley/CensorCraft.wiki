@@ -49,7 +49,7 @@ Must be set to true for the punishment to be active.
 Yes! This is where you can define **punishment-specific** taboos.
 
 ### `ignore_global_taboos`
-By default, the punishment-specific `taboo` array is used in conjunction with `global_taboos`, meaning all global taboos will apply along with any additional taboos you add to the array. However, if you don't want global taboos to apply, set this to true to only use `taboo`.
+By default, the punishment-specific `taboo` array is used in conjunction with `global_taboos`, meaning all global taboos will apply along with any additional taboos you add to the `taboo` array. However, if you don't want global taboos to apply, set this to true to only use `taboo`.
 
 ## Duplicates
 Each punishment is marked with double square brackets (i.e. `[[lightning]]`). In TOML, this denotes an "array of tables", meaning you can copy and paste a punishment of the same name as many times as you want. You might find this useful if you want one `taboo` to map to a punishment with a certain configuration, and another to map to the same punishment type but with a different configuration. Here's an example configuration that takes advantage of this:
