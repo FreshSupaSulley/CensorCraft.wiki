@@ -1,5 +1,5 @@
 # Prerequisites
-You need to setup simple voice chat first! Luckily, setting it up is the hardest part and there are plenty of helpful tutorials out there. See the [official guide](https://modrepo.de/minecraft/voicechat/wiki/server_setup).
+You need to setup simple voice chat first! There are *plenty* of tutorials out there for this very popular mod. See the [official guide](https://modrepo.de/minecraft/voicechat/wiki/server_setup) for help.
 
 # censorcraft-server.toml
 Similar to other mods, CensorCraft uses a server config file located at `your_world/serverconfig/censorcraft-server.toml`. Don't worry if you've never used config files before, as the format is very intuitive. Most settings have explanatory comments above them (marked with `#`), but here are the most important ones:
