@@ -26,7 +26,6 @@ Most changes you make to this file will update live, but this is **not true for 
 If you make a mistake, the game will attempt to auto-correct the file and create a backup of the bad config and suffix it with `.bak` in the same directory. The backup file does nothing but serve as a helpful reference to fix the original config, since auto-corrections will overwrite some of your changes. Note that due to library limitations, punishment settings **do not** have auto-correction capabilities and misconfigurations usually result in your changes simply not working.
 
 # Punishments
-All punishment-related settings are at the bottom of the config file.
 
 ## Structure
 Take a look at the structure for each punishment type:
