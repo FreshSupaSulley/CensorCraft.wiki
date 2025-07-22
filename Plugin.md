@@ -73,13 +73,14 @@ public class HungerPunishment extends Punishment {
 ```
 
 ## Events
-Here's the list of events you can hook into. Note that some (but not all) events are cancellable. The javadoc for each event has more in-depth descriptions.
+Here's the list of events you can hook into. Most (but not all) events are cancellable, and you can check with the inherited `isCancellable` getters. The javadoc for each event has more in-depth descriptions as well.
 
 | Event | Side | Description |
 | --- | --- | --- |
 | ServerConfigEvent | Server | Use this to register your own punishments. |
-| PunishEvent | Server | The server is about to punish a player. Cancellable! |
+| PunishEvent | Server | The server is about to punish a player. |
 | ClientAcknowledgePunish | Client | The client received a packet containing the punishments they triggered. |
+| SendTranscriptionEvent | Client | The client is about to send a packet containing their transcription results to the server. |
 
 # Testing
 On macOS, you may have trouble testing this mod in the IDE (shoutout to my Eclipse users) with a gradle task like `runClient` due to permission issues, where simple voice chat is unable to pick up your microphone input. If that's the case, a good alternative approach would be to build the jar file for your mod and test it in CurseForge. When your mod works, you're ready to publish it!
