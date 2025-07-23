@@ -2,7 +2,10 @@
 You need to have ≥ JDK 21 installed and be able to create Minecraft Forge mods (and obviously, you need to know Java). I recommend cloning the [API template](https://github.com/FreshSupaSulley/CensorCraft-API-Template) or referring to it as a resource. You'll need to add the **CensorCraft API** library as a dependency (found in the releases of this repo), along with the simple voice chat and CensorCraft mods as runtime dependencies (refer to the template `build.gradle` file).
 
 # What can a plugin do?
-The CensorCraft API allows you to add custom punishments, and hook into CensorCraft events! To register custom events, you'll hook into the server configuration event, and they'll appear in the server config file just like the built-in punishments, allowing server admins to configure it to their liking with parameters you define.
+The CensorCraft API allows you to add custom punishments, and hook into CensorCraft events!
+
+## Registering Punishments
+To register custom events, you'll hook into the server configuration event, and they'll appear in the server config file just like the built-in punishments, allowing server admins to configure it to their liking with parameters you define.
 
 The plugin template defines an example punishment that depletes your hunger bar, which ends up looking like this in the server config file:
 
@@ -19,11 +22,11 @@ The plugin template defines an example punishment that depletes your hunger bar,
 
 Notice that the `exhaustion` parameter is unique to this punishment. When your custom punishment is called to punish a player, you'll be able to retrieve these values set by the server admin as inputs.
 
-## Client-side punishments
+### Client-side punishments
 Usually, you just need the `ServerLevel` Minecraft object for everything punishment-related. However, if your punishment requires you to run code on the client instead of the server, I recommend hooking into the `ClientAcknowledgePunish` event. This fires when the client receives the list of punishments that they caused (and resets their audio buffer), and will allow you to check if your punishment was called and do something on the client accordingly (this is how the **Crash** punishment works).
 
 # Getting started
-CensorCraft plugins work *very* similarly to [simple voice chat plugins](https://modrepo.de/minecraft/voicechat/api/overview). You'll need to create a class that implements `CensorCraftPlugin` with an `@ForgeCensorCraftPlugin` annotation, and a **default no-arg constructor**:
+CensorCraft plugins work *very* similarly to [simple voice chat plugins](https://modrepo.de/minecraft/voicechat/api/overview). You'll need to create a class that implements `CensorCraftPlugin` with an `@ForgeCensorCraftPlugin` and a **default no-arg constructor**:
 
 ```java
 @ForgeCensorCraftPlugin
@@ -83,4 +86,4 @@ Here's the list of events you can hook into. Most (but not all) events are cance
 | SendTranscriptionEvent | Client | The client is about to send a packet containing their transcription results to the server. |
 
 # Testing
-On macOS, you may have trouble testing this mod in the IDE (shoutout to my Eclipse users) with a gradle task like `runClient` due to permission issues, where simple voice chat is unable to pick up your microphone input. If that's the case, a good alternative approach would be to build the jar file for your mod and test it in CurseForge. When your mod works, you're ready to publish it!
+On macOS, you may have trouble testing this mod in the IDE because simple voice chat is unable to pick up your microphone input due to permission issues. If that's the case, a good alternative approach would be to build the jar file for your mod and test it in CurseForge. When your mod works, you're ready to publish it!
