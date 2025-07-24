@@ -2,7 +2,7 @@
 You need to have ≥ JDK 21 installed and be able to create Minecraft Forge mods. I recommend using the [API template](https://github.com/FreshSupaSulley/CensorCraft-API-Template). You'll need to add the **CensorCraft API** library as a dependency (found in the releases of this repo), along with the simple voice chat and CensorCraft mods as runtime dependencies. Please refer to the API template for example code to get you started.
 
 # What can a plugin do?
-The CensorCraft API allows you to add custom punishments, and hook into CensorCraft events!
+A CensorCraft plugin is a Forge mod that uses the CensorCraft API. Plugins can define custom punishments and hook into CensorCraft events!
 
 ## Registering Punishments
 To register custom events, you'll hook into the server configuration event, and they'll appear in the server config file just like the built-in punishments, allowing server admins to configure it to their liking with parameters you define.
@@ -86,4 +86,7 @@ Here's the list of events you can hook into. Most (but not all) events are cance
 | SendTranscriptionEvent | Client | The client is about to send a packet containing their transcription results to the server. |
 
 # Testing
-On macOS, you may have trouble testing this mod in the IDE because simple voice chat is unable to pick up your microphone input due to permission issues. If that's the case, a good alternative approach would be to build the jar file for your mod and test it in CurseForge. When your mod works, you're ready to publish it!
+On macOS, you may have trouble testing this mod in the IDE because simple voice chat is unable to pick up your microphone input due to permission issues. If that's the case, a good alternative approach would be to build the jar file for your mod and test it in CurseForge.
+
+# Publishing
+When your plugin is battle-tested and works as expected, you're ready to publish it! Run `./gradlew build` to generate your mod to build/libs and you're good to publish it (you probably already know that). If you decide to distribute it through CurseForge, make sure to add CensorCraft as a mod dependency.
