@@ -1,5 +1,5 @@
 # Prerequisites
-You need to have ≥ JDK 21 installed and be able to create Minecraft Forge mods. I recommend using the [API template](https://github.com/FreshSupaSulley/CensorCraft-API-Template). You'll need to add the **CensorCraft API** library as a dependency (found in the [2.0.0 release](https://github.com/FreshSupaSulley/CensorCraft/releases/tag/v2.0.0) of this repo), along with the simple voice chat and CensorCraft mods as runtime dependencies. Please refer to the API template for example code to get you started.
+You need to have ≥ JDK 21 installed and be able to create Minecraft Forge mods. I recommend using the [API template](https://github.com/FreshSupaSulley/CensorCraft-API-Template) to get yourself started. You'll need to add the **CensorCraft API** library as a dependency (found in the [2.0.0 release](https://github.com/FreshSupaSulley/CensorCraft/releases/tag/v2.0.0) of this repo), along with the simple voice chat and CensorCraft mods as runtime dependencies.
 
 # What can a plugin do?
 A CensorCraft plugin is a Forge mod that uses the CensorCraft API. Plugins can define custom punishments and hook into CensorCraft events!
@@ -86,7 +86,7 @@ Here's the list of events you can hook into. Most (but not all) events are cance
 | SendTranscriptionEvent | Client | The client is about to send a packet containing their transcription results to the server. |
 
 # Testing
-On macOS, you may have trouble testing this mod in the IDE because simple voice chat is unable to pick up your microphone input due to permission issues. If that's the case, a good alternative approach would be to build the jar file for your mod and test it in CurseForge.
+On macOS, you may experience issues testing this mod in the IDE because simple voice chat is unable to capture your microphone input due to permission issues. This is namely an issue on Eclipse. I recommend either switching to IntelliJ IDEA, or build the jar file for your mod and test it in CurseForge directly (you should be doing this anyways before you release it).
 
 # Publishing
 When your plugin is battle-tested and works as expected, you're ready to publish it! Run `./gradlew build` to generate your mod to build/libs and you're good to publish it (you probably already know that). If you decide to distribute it through CurseForge, make sure to add CensorCraft as a mod dependency.
