@@ -51,6 +51,7 @@ Each punishment has at least the following settings:
 Each punishment is marked with double square brackets. In TOML, this denotes an "array of tables", meaning you can copy and paste the same punishment as many times as you want. This is useful if you want one `taboo` to map to a punishment with a certain configuration, and another to map to the same punishment but with a different configuration. Here's an example:
 
 ```toml
+# Notice that these both use the same punishment type!
 [[entities]]
 	enable = true
 	# List of punishment-specific forbidden words and phrases (case-insensitive)
