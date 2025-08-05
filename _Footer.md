@@ -1,0 +1,1 @@
+If any documentation is incomplete or hard to understand, please open an issue.
