@@ -1,11 +1,13 @@
 # Prerequisites
-You need to setup simple voice chat first! There are *plenty* of tutorials out there for this very popular mod. See the [official guide](https://modrepo.de/minecraft/voicechat/wiki/server_setup) for help.
+You need to setup simple voice chat! There are plenty of tutorials / YouTube videos available for this (see the [official guide](https://modrepo.de/minecraft/voicechat/wiki/server_setup))
 
 # censorcraft-server.toml
-Similar to other mods, CensorCraft uses a server config file located at `your_world/serverconfig/censorcraft-server.toml`. Don't worry if you've never used config files before, as the format is very intuitive. Most settings have explanatory comments above them (marked with `#`), but the most important ones are listed below.
+CensorCraft uses a server config file at `your_world/serverconfig/censorcraft-server.toml` (it will be generated when you first launch the mod on the server). Settings may have explanatory comments above them (marked with `#`).
 
-## `global_taboos`
-Words (or phrases) that trigger [punishments](#punishments) are called **taboos**. `global_taboos` represents the list of taboos that will cause any enabled punishment to be triggered. To add items to this list, simply add entries to the array surrounded by double quotes like this:
+## Common settings
+
+### global_taboos
+Text that trigger [punishments](#punishments) are called **taboos**. `global_taboos` represents the list of taboos that will cause any enabled punishment to be triggered. To add items to this list, simply add entries to the array surrounded by double quotes like this:
 
 ```toml
 global_taboos=["boom", "CHICKEN JOCKEY", "another forbidden phrase"]
@@ -14,21 +16,21 @@ global_taboos=["boom", "CHICKEN JOCKEY", "another forbidden phrase"]
 Note that capitalizations don't matter.
 
 > [!TIP]
-> To compensate for transcription inaccuracies and homophones, when you have a taboo that you want to add, you should first find out what the model gives you when you try to say the word in-game (especially if it's niche). You can do this by enabling **Show transcriptions** in the mod config menu on the client side.
+> When you want to add a taboo, you should first say that taboo in-game to find out if it's transcribed correctly to compensate for transcription inaccuracies and homophones. You can do this by enabling **Show transcriptions** in the mod config menu on the client side.
 
-## `preferred_model`
-Besides `global_taboos`, this is the other most important setting. *Models* are what CensorCraft uses under the hood to transcribe speech-to-text. When players join your world, they'll be asked to download the model to their local machine. By default, its set to `base.en`, which is an English-only transcription model (indicated by the `.en` suffix) that offers decent results. You should only change this setting if you want to support different languages or tinker with the quality of transcriptions for players – but the entry **MUST** be set to one of the models defined [here](https://www.github.com/ggml-org/whisper.cpp/blob/master/models/README.md#available-models), otherwise players won't be able to join your world.
+### preferred_model
+Besides `global_taboos`, this is the other most important setting. *Models* are what CensorCraft uses under the hood to transcribe speech-to-text. When players join your world, they'll be asked to download the model to their local machine. By default, it's set to `base.en`, which is an English-only transcription model (indicated by the `.en` suffix) that offers decent results. You should only change this setting if you want to support different languages or tinker with the quality of transcriptions for players. This **MUST** be set to one of the models defined [here](https://www.github.com/ggml-org/whisper.cpp/blob/master/models/README.md#available-models), otherwise players won't be able to join your world.
 
 ## Live updates
-Most changes you make to this file will update live, but this is **not true for all settings** (the notable exception being `preferred_model`, where players will need to leave / rejoin your world). This means that (most of the time), you don't have to restart the server if you decide to change something.
+Most changes you make to this file will update live, but this is **not true for all settings** (the notable exception being `preferred_model`, where players will need to rejoin your world). This means that most of the time, you don't have to restart the server if you decide to change something.
 
-## Misconfigurations
-If you make a mistake, the game will attempt to auto-correct the file and create a backup of the bad config and suffix it with `.bak` in the same directory. The backup file does nothing but serve as a helpful reference to fix the original config, since auto-corrections will overwrite some of your changes. Note that due to library limitations, punishment settings **do not** have auto-correction capabilities and misconfigurations usually result in your changes simply not working.
+## Misconfigurations and auto-corrections
+If you make a mistake, the mod will attempt to auto-correct the file. It will create a backup of the bad config and suffix it with `.bak` in the same directory as the server config file. This backup file does nothing but serve as a helpful reference for you to fix the original config, since auto-corrections will overwrite some of your changes. Note that due to library limitations, punishment settings **do not** have auto-correction capabilities and misconfigurations usually result in your changes simply not working.
 
 # Punishments
 
 ## Structure
-Take a look at the structure for each punishment type:
+Each punishment has at least the following settings:
 
 ```toml
 [[punishment_name]]
@@ -39,19 +41,14 @@ Take a look at the structure for each punishment type:
 	ignore_global_taboos = false
 ```
 
-### `enable`
-Must be set to true for the punishment to be active.
-
-### `taboo`
-> Wait... *another* taboo array?
-
-Yes! This is where you can define **punishment-specific** taboos.
-
-### `ignore_global_taboos`
-By default, the punishment-specific `taboo` array is used in conjunction with `global_taboos`, meaning all global taboos will apply along with any additional taboos you add to the `taboo` array. However, if you don't want global taboos to apply, set this to true to only use `taboo`.
+| Punishment setting | Description
+| - | - |
+| `enable` | Must be set to true for the punishment to be active. |
+| `taboo` | This is where you can define **punishment-specific** taboos. |
+| `ignore_global_taboos` | By default, the punishment-specific `taboo` array is used in conjunction with `global_taboos`, meaning all global taboos will apply along with any additional taboos you add to the `taboo` array. However, if you don't want global taboos to apply, set this to true to only use `taboo`. |
 
 ## Duplicates
-Each punishment is marked with double square brackets. In TOML, this denotes an "array of tables", meaning you can copy and paste a punishment of the same name as many times as you want. You might find this useful if you want one `taboo` to map to a punishment with a certain configuration, and another to map to the same punishment type but with a different configuration. Here's an example configuration that takes advantage of this:
+Each punishment is marked with double square brackets. In TOML, this denotes an "array of tables", meaning you can copy and paste the same punishment as many times as you want. This is useful if you want one `taboo` to map to a punishment with a certain configuration, and another to map to the same punishment but with a different configuration. Here's an example:
 
 ```toml
 [[entities]]
