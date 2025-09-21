@@ -41,7 +41,7 @@ public class MyCCPlugin implements CensorCraftPlugin {
 	@Override
 	public void register(PluginRegistration registration)
 	{
-                // Register events
+		// Register events
 		registration.registerEvent(ServerConfigEvent.class, this::onServerConfig);
 		registration.registerEvent(ReceiveTranscription.class, this::onReceiveTranscription);
 		// Register punishments
