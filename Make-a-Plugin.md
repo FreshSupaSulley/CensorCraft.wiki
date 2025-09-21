@@ -2,10 +2,10 @@
 You need to have ≥ JDK 21 installed and be able to create Minecraft Forge mods. I recommend using the [API template](https://github.com/FreshSupaSulley/CensorCraft-API-Template) to get yourself started. You'll need to add the **CensorCraft API** library as a dependency (found in the [2.0.0 release](https://github.com/FreshSupaSulley/CensorCraft/releases/tag/v2.0.0) of this repo), along with the simple voice chat and CensorCraft mods as runtime dependencies.
 
 # What can a plugin do?
-A CensorCraft plugin is a Forge mod that uses the CensorCraft API. Plugins can define custom punishments and hook into CensorCraft events!
+A CensorCraft plugin is a Forge mod that uses the CensorCraft API. Plugins can define custom punishments and hook into CensorCraft events! Plugins can be sided if your functionality is server or client specific (most of the time, they'll be server-sided and you'll only need to install it on the server).
 
-## Registering Punishments
-To register custom events, you'll hook into the server configuration event, and they'll appear in the server config file just like the built-in punishments, allowing server admins to configure it to their liking with parameters you define.
+## Registering
+To register custom punishments and events, you'll use the `register` method which is inherited from `CensorCraftPlugin` interface. Any punishments you register will appear in the server config file just like the built-in punishments, allowing server admins to configure it to their liking with parameters you define.
 
 The plugin template defines an example punishment that depletes your hunger bar, which ends up looking like this in the server config file:
 
@@ -37,16 +37,15 @@ public class MyCCPlugin implements CensorCraftPlugin {
 	{
 	}
 	
-	// magic method to hook into CensorCraft events
+	// magic method to hook into CensorCraft events and register punishments
 	@Override
-	public void registerEvents(EventRegistration registration)
+	public void register(PluginRegistration registration)
 	{
+                // Register events
 		registration.registerEvent(ServerConfigEvent.class, this::onServerConfig);
-	}
-	
-	public void onServerConfig(ServerConfigEvent event)
-	{
-		event.registerPunishment(HungerPunishment.class);
+		registration.registerEvent(ReceiveTranscription.class, this::onReceiveTranscription);
+		// Register punishments
+                registration.registerPunishment(HungerPunishment.class);
 	}
 ```
 
@@ -76,7 +75,7 @@ public class HungerPunishment extends Punishment {
 ```
 
 ## Events
-Here's the list of events you can hook into. Most (but not all) events are cancellable, and you can check with the inherited `isCancellable` getters. The javadoc for each event has more in-depth descriptions as well.
+Here's *some* events you can hook into. Most (but not all) events are cancellable, and you can check with the inherited `isCancellable` getters. The Javadoc for each event has more in-depth descriptions as well.
 
 | Event | Side | Description |
 | --- | --- | --- |
@@ -84,6 +83,8 @@ Here's the list of events you can hook into. Most (but not all) events are cance
 | PunishEvent | Server | The server is about to punish a player. |
 | ClientAcknowledgePunish | Client | The client received a packet containing the punishments they triggered. |
 | SendTranscriptionEvent | Client | The client is about to send a packet containing their transcription results to the server. |
+
+You can find all events in the source code the API (I'm lazy. If this gets any usage, I'll write out all the events somewhere).
 
 # Testing
 On macOS, you may experience issues testing this mod in the IDE because simple voice chat is unable to capture your microphone input due to permission issues. This is namely an issue on Eclipse. I recommend either switching to IntelliJ IDEA, or build the jar file for your mod and test it in CurseForge directly (you should be doing this anyways before you release it).
