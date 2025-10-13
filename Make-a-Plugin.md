@@ -1,5 +1,5 @@
 # Prerequisites
-You need to have ≥ JDK 21 installed and be able to create Minecraft Forge mods. I recommend using the [API template](https://github.com/FreshSupaSulley/CensorCraft-API-Template) to get yourself started. You'll need to add the **CensorCraft API** library as a dependency (found in the [2.0.0 release](https://github.com/FreshSupaSulley/CensorCraft/releases/tag/v2.0.0) of this repo), along with the simple voice chat and CensorCraft mods as runtime dependencies.
+You need to have ≥ JDK 21 installed and be able to create Minecraft Forge mods. I recommend using the [API template](https://github.com/FreshSupaSulley/CensorCraft-API-Template) to get yourself started. You'll need to add the **CensorCraft API** library as a dependency (found in the [releases](https://github.com/FreshSupaSulley/CensorCraft/releases) of this repo, may take some scrolling), along with the simple voice chat and CensorCraft mods as runtime dependencies.
 
 # What can a plugin do?
 A CensorCraft plugin is a Forge mod that uses the CensorCraft API. Plugins can define custom punishments and hook into CensorCraft events! Plugins can be sided if your functionality is server or client specific (most of the time, they'll be server-sided and you'll only need to install it on the server).
