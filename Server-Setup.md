@@ -79,3 +79,16 @@ Each punishment is marked with double square brackets. In TOML, this denotes an 
 ```
 
 In this example, the `[[entities]]` punishment is included twice to make different taboos map to summoning their own entities. So it's possible to say, "skeletons are so annoying" and summon a skeleton, while also possible to say "I hate the warden" and summon the warden.
+
+# Tips and tricks
+
+## Scoreboard
+You can use define a scoreboard named `censorcraft` to track how many times each player has been punished. Here's how you can use the */scoreboard* commands to set it up:
+
+```
+/scoreboard objectives add censorcraft dummy
+/scoreboard objectives modify censorcraft displayname {"text":"Punishments","color":"yellow"}
+/scoreboard objectives setdisplay sidebar censorcraft
+```
+
+The only required part is naming it `censorcraft`; you can style it however you want. It will automatically add the players as they are punished.
