@@ -5,10 +5,10 @@ For a general overview of what this mod does, read the [CurseForge page](https:/
 ## I want to start a server
 Visit the [server setup](server-setup) page.
 
-## How do I configure CensorCraft on my machine?
+## I want to change the way CensorCraft operates on my machine
 Visit the [client setup](client-setup) page.
 
-## What are plugins?
+## I want to make a CensorCraft plugin
 Plugins allow Forge mod developers to create their own punishment types and hook into CensorCraft's events using its API.
 
 Visit the [make a plugin](make-a-plugin) page to learn how to build one.
