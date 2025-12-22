@@ -2,7 +2,7 @@ Welcome to the CensorCraft wiki!
 
 For a general overview of what this mod does, read the [CurseForge page](https://www.curseforge.com/minecraft/mc-mods/censorcraft).
 
-## I want to start a server
+## I want to start a server with this mod for me and my friends
 Visit the [server setup](server-setup) page.
 
 ## I want to change the way CensorCraft operates on my machine
