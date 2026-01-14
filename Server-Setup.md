@@ -1,22 +1,19 @@
 # Prerequisites
-You need to setup simple voice chat! There are plenty of tutorials / YouTube videos available for this (see the [official guide](https://modrepo.de/minecraft/voicechat/wiki/server_setup))
+Setup simple voice chat (see the [official guide](https://modrepo.de/minecraft/voicechat/wiki/server_setup)).
 
 # censorcraft-server.toml
-CensorCraft uses a server config file at `your_world/serverconfig/censorcraft-server.toml` (it will be generated when you first launch the mod on the server). Settings may have explanatory comments above them (marked with `#`).
+CensorCraft uses a server config file at `your_world/serverconfig/censorcraft-server.toml`. It's generated when you first launch the mod on the server.
 
-## Common settings
+## Settings
 
 ### global_taboos
-Text that trigger [punishments](#punishments) are called **taboos**. `global_taboos` represents the list of taboos that will cause any enabled punishment to be triggered. To add items to this list, simply add entries to the array surrounded by double quotes like this:
+Text that trigger [punishments](#punishments) are called **taboos**. `global_taboos` represents the list of taboos that will cause any **enabled** punishment to be triggered. To add items to this list, simply add entries to the array surrounded by double quotes like this:
 
 ```toml
 global_taboos=["boom", "CHICKEN JOCKEY", "another forbidden phrase"]
 ```
 
-Note that capitalizations don't matter.
-
-> [!TIP]
-> When you want to add a taboo, you should first say that taboo in-game to find out if it's transcribed correctly to compensate for transcription inaccuracies and homophones. You can do this by enabling **Show transcriptions** in the mod config menu on the client side.
+Capitalizations are ignored.
 
 ### preferred_model
 Besides `global_taboos`, this is the other most important setting. *Models* are what CensorCraft uses under the hood to transcribe speech-to-text. When players join your world, they'll be asked to download the model to their local machine. By default, it's set to `base.en`, which is an English-only transcription model (indicated by the `.en` suffix) that offers decent results. You should only change this setting if you want to support different languages or tinker with the quality of transcriptions for players. This **MUST** be set to one of the models defined [here](https://www.github.com/ggml-org/whisper.cpp/blob/master/models/README.md#available-models), otherwise players won't be able to join your world.
@@ -81,6 +78,12 @@ Each punishment is marked with double square brackets. In TOML, this denotes an 
 In this example, the `[[entities]]` punishment is included twice to make different taboos map to summoning their own entities. So it's possible to say, "skeletons are so annoying" and summon a skeleton, while also possible to say "I hate the warden" and summon the warden.
 
 # Tips and tricks
+
+## Picking words
+When you want to add something to the list, you should first say it in-game to find out what actually gets transcribed. For example, if you want to ban the word "high", it might come out as "hi".
+
+### Hallucinations
+Be cautious of banning common / short words, like "your" or "ice". These words can be incorrectly transcribed and trigger false positives, and it often happens when blank audio is transcribed. The longer the better.
 
 ## Scoreboard
 You can use define a scoreboard named `censorcraft` to track how many times each player has been punished. Here's how you can use the */scoreboard* commands to set it up:
