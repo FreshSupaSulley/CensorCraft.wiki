@@ -25,6 +25,7 @@ Most changes you make to this file will update live, but this is **not true for 
 If you make a mistake, the mod will attempt to auto-correct the file. It will create a backup of the bad config and suffix it with `.bak` in the same directory as the server config file. This backup file does nothing but serve as a helpful reference for you to fix the original config, since auto-corrections will overwrite some of your changes. Note that due to library limitations, punishment settings **do not** have auto-correction capabilities and misconfigurations usually result in your changes simply not working.
 
 # Punishments
+CensorCraft comes with built-in punishments. You can do a lot with these (especially since you can run Minecraft commands out of the box). If you want to do something complex (like deleting every block in the game that you said) which isn't possible with the built-in punishments, you may need to write a [plugin](make-a-plugin).
 
 ## Structure
 Each punishment has at least the following settings:
