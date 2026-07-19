@@ -6,11 +6,11 @@ CensorCraft uses a server config file at `your_world/serverconfig/censorcraft-se
 
 ## Settings
 
-### global_taboos
-Text that trigger [punishments](#punishments) are called **taboos**. `global_taboos` represents the list of taboos that will cause any **enabled** punishment to be triggered. To add items to this list, simply add entries to the array surrounded by double quotes like this:
+### taboos
+Text that trigger [punishments](#punishments) are called `taboos`. The `taboos` array at the top of the file will cause any **enabled** punishment to be triggered. To add items to this list, simply add entries to the array surrounded by double quotes like this:
 
 ```toml
-global_taboos=["boom", "CHICKEN JOCKEY", "another forbidden phrase"]
+taboos=["boom", "CHICKEN JOCKEY", "another forbidden phrase"]
 ```
 
 Capitalizations are ignored.
@@ -28,22 +28,29 @@ If you make a mistake, the mod will attempt to auto-correct the file. It will cr
 CensorCraft comes with built-in punishments. You can do a lot with these (especially since you can run Minecraft commands out of the box). If you want to do something complex (like deleting every block in the game that you said) which isn't possible with the built-in punishments, you may need to write a [plugin](make-a-plugin).
 
 ## Structure
-Each punishment has at least the following settings:
+Each punishment looks like this:
 
 ```toml
 [[punishment_name]]
-	enable = false
-	# List of punishment-specific forbidden words and phrases (case-insensitive)
-	taboo = [""]
-	# Global taboos don't trigger this punishment
-	ignore_global_taboos = false
+	enabled = false
 ```
 
-| Punishment setting | Description
-| - | - |
-| `enable` | Must be set to true for the punishment to be active. |
-| `taboo` | This is where you can define **punishment-specific** taboos. |
-| `ignore_global_taboos` | By default, the punishment-specific `taboo` array is used in conjunction with `global_taboos`, meaning all global taboos will apply along with any additional taboos you add to the `taboo` array. However, if you don't want global taboos to apply, set this to true to only use `taboo`. |
+> [!IMPORTANT]
+> `enabled` must be set to `true` for the punishment to be active.
+
+## Overrides
+You can provide your own punishment specific `taboos` (or any custom settings) by simply adding it to your punishment:
+
+```toml
+[[punishment_name]]
+	enabled = false
+	# this overrides the taboos at the top of the file
+	taboos = ["chicken jockey"]
+	# this also overrides punish_everyone
+	punish_everyone = true
+```
+
+You can override almost everything.
 
 ## Duplicates
 Each punishment is marked with double square brackets. In TOML, this denotes an "array of tables", meaning you can copy and paste the same punishment as many times as you want. This is useful if you want one `taboo` to map to a punishment with a certain configuration, and another to map to the same punishment but with a different configuration. Here's an example:
@@ -51,11 +58,8 @@ Each punishment is marked with double square brackets. In TOML, this denotes an 
 ```toml
 # Notice that these both use the same punishment type!
 [[entities]]
-	enable = true
-	# List of punishment-specific forbidden words and phrases (case-insensitive)
-	taboo = ["i hate the warden"]
-	# Global taboos don't trigger this punishment
-	ignore_global_taboos = false
+	enabled = true
+	taboos = ["i hate the warden"]
 	# Entities to spawn on the player
 	# Allowed list (case-insensitive, duplicates allowed): acacia_boat, acacia_chest_boat, allay, ...
 	entities = ["warden"]
@@ -63,9 +67,8 @@ Each punishment is marked with double square brackets. In TOML, this denotes an 
 	# Range: 1 ~ 2147483647
 	quantity = 1
 [[entities]]
-	enable = true
-	# List of punishment-specific forbidden words and phrases (case-insensitive)
-	taboo = ["skeletons are so annoying"]
+	enabled = true
+	taboos = ["skeletons are so annoying"]
 	# Global taboos don't trigger this punishment
 	ignore_global_taboos = false
 	# Entities to spawn on the player
