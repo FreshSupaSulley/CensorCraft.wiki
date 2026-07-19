@@ -16,7 +16,7 @@ taboos=["boom", "CHICKEN JOCKEY", "another forbidden phrase"]
 Capitalizations are ignored.
 
 ### preferred_model
-Besides `global_taboos`, this is the other most important setting. *Models* are what CensorCraft uses under the hood to transcribe speech-to-text. When players join your world, they'll be asked to download the model to their local machine. By default, it's set to `base.en`, which is an English-only transcription model (indicated by the `.en` suffix) that offers decent results. You should only change this setting if you want to support different languages or tinker with the quality of transcriptions for players. This **MUST** be set to one of the models defined [here](https://www.github.com/ggml-org/whisper.cpp/blob/master/models/README.md#available-models), otherwise players won't be able to join your world.
+Besides `taboos`, this is the other most important setting. *Models* are what CensorCraft uses under the hood to transcribe speech-to-text. When players join your world, they'll be asked to download the model to their local machine. By default, it's set to `base.en`, which is an English-only transcription model (indicated by the `.en` suffix) that offers decent results. You should only change this setting if you want to support different languages or tinker with the quality of transcriptions for players. This **MUST** be set to one of the models defined [here](https://www.github.com/ggml-org/whisper.cpp/blob/master/models/README.md#available-models), otherwise players won't be able to join your world.
 
 ## Live updates
 Most changes you make to this file will update live, but this is **not true for all settings** (the notable exception being `preferred_model`, where players will need to rejoin your world). This means that most of the time, you don't have to restart the server if you decide to change something.
@@ -69,8 +69,6 @@ Each punishment is marked with double square brackets. In TOML, this denotes an 
 [[entities]]
 	enabled = true
 	taboos = ["skeletons are so annoying"]
-	# Global taboos don't trigger this punishment
-	ignore_global_taboos = false
 	# Entities to spawn on the player
 	# Allowed list (case-insensitive, duplicates allowed): acacia_boat, acacia_chest_boat, allay, ...
 	entities = ["skeleton"]
